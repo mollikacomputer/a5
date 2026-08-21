@@ -1,0 +1,21 @@
+
+model TechnicianProfile {
+  id                 String              @id @default(cuid())
+  userId             String              @unique
+  bio                String?
+  experienceYears    Int                 @default(0)
+  verificationStatus VerificationStatus  @default(PENDING)
+  averageRating      Float               @default(0)
+  totalReviews       Int                 @default(0)
+  serviceArea        String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // relations
+  user                  User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  technicianServices     TechnicianService[]
+  availabilitySchedules AvailabilitySchedule[]
+  blockedSlots           BlockedSlot[]
+
+  @@map("technician_profiles")
+}

@@ -1,0 +1,16 @@
+model Review {
+  id           String   @id @default(cuid())
+  bookingId    String   @unique
+  customerId   String
+  technicianId String
+  rating       Int      // 1–5
+  comment      String?
+  createdAt    DateTime @default(now())
+
+  // relations
+  booking    Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  customer   User    @relation("CustomerReviews", fields: [customerId], references: [id])
+  technician User    @relation("TechnicianReviews", fields: [technicianId], references: [id])
+
+  @@map("reviews")
+}

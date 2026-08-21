@@ -1,0 +1,15 @@
+model Service {
+  id          String    @id @default(cuid())
+  categoryId  String
+  name        String
+  description String?
+  basePrice   Decimal   @db.Decimal(10, 2)
+  createdAt   DateTime  @default(now())
+
+  // relations
+  category            ServiceCategory     @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  technicianServices   TechnicianService[]
+  bookings             Booking[]
+
+  @@map("services")
+}

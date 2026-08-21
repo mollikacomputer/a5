@@ -1,0 +1,16 @@
+// Junction table: many-to-many between technicians and services
+model TechnicianService {
+  id                 String   @id @default(cuid())
+  technicianId       String
+  serviceId          String
+  price              Decimal  @db.Decimal(10, 2)
+  customDescription  String?
+  createdAt          DateTime @default(now())
+
+  // relations
+  technician  TechnicianProfile @relation(fields: [technicianId], references: [id], onDelete: Cascade)
+  service     Service           @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@unique([technicianId, serviceId])
+  @@map("technician_services")
+}

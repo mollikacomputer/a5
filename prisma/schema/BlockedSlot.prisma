@@ -1,0 +1,15 @@
+
+model BlockedSlot {
+  id           String   @id @default(cuid())
+  technicianId String
+  date         DateTime @db.Date
+  startTime    String
+  endTime      String
+  reason       String?
+  createdAt    DateTime @default(now())
+
+  // relations
+  technician TechnicianProfile @relation(fields: [technicianId], references: [id], onDelete: Cascade)
+
+  @@map("blocked_slots")
+}

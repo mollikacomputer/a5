@@ -1,0 +1,13 @@
+
+model ServiceCategory {
+  id          String    @id @default(cuid())
+  name        String
+  icon        String?
+  description String?
+  createdAt   DateTime  @default(now())
+
+  // relations
+  services    Service[]
+
+  @@map("service_categories")
+}
